@@ -284,7 +284,7 @@ def ram_status(hardware, ram, dgtype):
             KeyValue(key="Unit", value='K'),
             KeyValue(key="lfb-nblock", value=str(lfb_status)),
             KeyValue(key="lfb-size", value=str(4)),
-            # TODO check if it units shoud be KB and MB, before it was just K/M so leaving as is for now
+            # TODO check if the units should be KB and MB, before it was just K/M so leaving as is for now
             KeyValue(key="lfb-unit", value=str('M'))])
     return d_ram
 

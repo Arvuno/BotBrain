@@ -32,7 +32,7 @@ class RobotWrite(LifecycleNode):
         # Initialize all ROS communicators to None.
         self.sport_mode_subscriber = None
         self.low_state_state_subscriber = None
-        self.lidar_subcriber = None
+        self.lidar_subscriber = None
         self.tf_broadcaster = None
 
         self.odom_pub = None
@@ -97,7 +97,7 @@ class RobotWrite(LifecycleNode):
             SportModeState, '/lf/sportmodestate', self._sport_callback, qos_best_effort)
         self.low_state_state_subscriber = self.create_subscription(
             LowState, '/lf/lowstate', self.low_state_subscriber_callback, qos_best_effort)
-        self.lidar_subcriber = self.create_subscription(
+        self.lidar_subscriber = self.create_subscription(
             PointCloud2, '/utlidar/cloud', self.publish_lidar, qos_best_effort)
 
         self.tf_broadcaster = TransformBroadcaster(self)
@@ -133,7 +133,7 @@ class RobotWrite(LifecycleNode):
 
         self.destroy_subscription(self.sport_mode_subscriber)
         self.destroy_subscription(self.low_state_state_subscriber)
-        self.destroy_subscription(self.lidar_subcriber)
+        self.destroy_subscription(self.lidar_subscriber)
         self.tf_broadcaster = None
 
         self.destroy_publisher(self.odom_pub)

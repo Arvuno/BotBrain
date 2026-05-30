@@ -116,7 +116,7 @@ Select the network interface that will be used for ROS2 DDS communication.
 ![Network Interface Selection](images/installation/main_script/06-network-interface-selection.png)
 
 **What is this:**
-- The network interface through which ROS2 will communicate, usually the phisical ethernet connection with your robot
+- The network interface through which ROS2 will communicate, usually the physical ethernet connection with your robot
 
 **How to find your network interfaces:**
 
